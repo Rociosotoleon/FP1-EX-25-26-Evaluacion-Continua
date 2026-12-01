@@ -10,5 +10,13 @@ def mayor_area(alturas: list[int]) -> int:
     Devuelve:
     int: La mayor área posible entre dos paredes.
     '''
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+   
+    res = []
+
+    for i in range(len(alturas)):
+        for j in range(i+1, len(alturas)):
+            area = (j - i)* min(alturas[i],alturas[j])
+            res.append(area)
+    if res == []:
+        return 0
+    return max(res)

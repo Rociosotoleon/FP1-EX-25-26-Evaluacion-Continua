@@ -11,5 +11,10 @@ def convierte_binario_a_decimal(binario: str) -> int:
     Devuelve:
     int: El número decimal correspondiente.
     """
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    resultado = 0
+    
+    for i in range(len(binario) -1, -1, -1):
+        if binario[i] == "1":
+            resultado += 2**(len(binario) - 1 - i)
+    
+    return resultado 
