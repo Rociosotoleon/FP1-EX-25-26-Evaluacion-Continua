@@ -1,4 +1,5 @@
 from collections import namedtuple
+from datetime import date
 
 Producto = namedtuple('Producto', [
     'nombre',       # tipo str
@@ -20,5 +21,22 @@ def categoria_mayor_gasto(productos: list[Producto]) -> tuple[str, float] | None
     Devuelve:
     tuple[str, float] | None: La categoría con el mayor gasto total y el gasto total, o None si la lista de productos está vacía.
     """
-    # TODO: Borra este comentario y la instrucción pass, e implementa la función
-    pass
+    res = {}
+    if len(productos) == 0:
+        return None
+    
+    for p in productos:
+        if p.categoria not in res:
+            res[p.categoria] = p.precio
+            
+        else:
+            res[p.categoria] += p.precio
+
+    maximo = max(res.values())
+    for cat, gasto in res.items():
+        if gasto == maximo:
+            return(cat, gasto)
+    
+   
+
+

@@ -14,19 +14,18 @@ def actualiza_stock(ventas: list[tuple[str, int]], stock: dict[str, int]) -> lis
     Devuelve:
     list[tuple[str, int]]: Lista de tuplas con los nombres de los productos y las cantidades no vendidas por falta de stock.
     """
-    res = {}
+   
+    stock_actualizado = []
     stock_copia = stock.copy()
     for elem in ventas:
-        if stock[elem[0]] < elem[1]:
+        if stock.get(elem[0], 0) < elem[1]:
             stock[elem[0]] = 0
+            stock_actualizado.append((elem[0], (elem[1] - stock_copia.get(elem[0], 0))))
         else:
             stock[elem[0]] = (stock[elem[0]] - elem[1])
 
-    for clave in stock:
-        for elem in ventas:
-            if stock[clave] == 0:
-                res[clave] = (elem[1] - stock_copia[clave])
-    return res 
+
+    return stock_actualizado
 
 
 stock = {"Manzana": 4, "Pan": 5, "Leche": 1}
